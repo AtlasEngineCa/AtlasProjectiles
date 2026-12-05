@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -104,6 +105,16 @@ class ProjectileFlightTest {
         // target speed (0.15) * acceleration (1.025) * steering (0.2),
         // converted by Minestom from blocks/tick to blocks/second.
         assertEquals(0.615, bullet.getVelocity().length(), VELOCITY_EPSILON);
+    }
+
+    @Test
+    void projectileDoesNotCollideWithAnUnloadedChunk() {
+        var arrow = new ArrowProjectile(EntityType.ARROW, shooter);
+        arrow.shoot(new Pos(3.0, 10.0, 15.5), new Pos(3.0, 10.0, 16.5), 1.0, 0.0);
+
+        assertDoesNotThrow(() -> arrow.tick(0));
+        assertFalse(arrow.isInBlock());
+        assertTrue(arrow.getVelocity().z() > 1.0);
     }
 
     @Test
