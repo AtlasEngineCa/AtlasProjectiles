@@ -66,6 +66,7 @@ public abstract class AbstractProjectile extends Entity implements Projectile {
         if (removed || inBlock || projectilePhysicsResult == null) return;
 
         if (!callEntityCollision()) {
+            if (removed) return; // the ProjectileCollideWithEntityEvent handler might have removed the projectile
             callBlockCollision();
         }
     }
