@@ -175,7 +175,7 @@ public abstract class AbstractProjectile extends Entity implements Projectile {
         Vec currentMovement = velocity.div(ServerProperties.SERVER_TICKS_PER_SECOND.get());
         this.tickMovement = beforeMovement(currentMovement);
 
-        final Block.Getter chunkCache = new ChunkCache(instance, currentChunk, Block.STONE);
+        final Block.Getter chunkCache = new ChunkCache(instance, currentChunk);
         PhysicsResult result = CollisionUtils.handlePhysics(
                 chunkCache, getBoundingBox(), position, tickMovement,
                 projectilePhysicsResult, true);
