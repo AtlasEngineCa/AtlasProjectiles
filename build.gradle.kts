@@ -65,8 +65,8 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.0.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.2")
 
-    compileOnly("net.minestom:minestom:2026.10.07-26.2")
-    testImplementation("net.minestom:minestom:2026.10.07-26.2")
+    compileOnly("net.minestom:minestom:2026.12.17a-26.4.1")
+    testImplementation("net.minestom:minestom:2026.12.17a-26.4.1")
 }
 
 tasks.getByName<Test>("test") {
